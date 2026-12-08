@@ -1,0 +1,33 @@
+name: 提交直播源
+description: 提交一个公开、授权、无需登录/付费/DRM 的直播源
+title: "[直播源] "
+labels: ["new-source"]
+body:
+  - type: input
+    id: channel_name
+    attributes:
+      label: 频道名称
+      placeholder: 示例新闻
+    validations:
+      required: true
+  - type: input
+    id: channel_url
+    attributes:
+      label: 播放地址
+      placeholder: https://example.com/live/sample.m3u8
+    validations:
+      required: true
+  - type: input
+    id: group
+    attributes:
+      label: 分组
+      placeholder: 央视 / 卫视 / 地方 / 新闻
+    validations:
+      required: false
+  - type: textarea
+    id: authorization
+    attributes:
+      label: 授权或公开来源说明
+      description: 请说明该来源为何可以公开使用，并附来源页面。
+    validations:
+      required: true
