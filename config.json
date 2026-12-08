@@ -1,0 +1,9 @@
+{
+  "lives": [
+    {
+      "name": "直播订阅",
+      "url": "https://example.github.io/tv-live/live.m3u",
+      "type": "m3u"
+    }
+  ]
+}

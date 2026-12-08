@@ -1,0 +1,5 @@
+# 只填写公开、授权、无需登录/付费/DRM 的来源。
+# 当前为空，工具会生成空的 live.m3u。
+# 格式参考 sources.example.yaml。
+
+sources: []

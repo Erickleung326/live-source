@@ -1,0 +1,39 @@
+# 来源配置示例。复制需要的条目到 sources.yaml 后修改。
+# 注意：示例域名 example.com 仅用于演示，不能直接播放。
+
+sources:
+  # 方式 1：静态列表，适合手工维护少量授权源
+  - id: demo_static
+    name: 示例静态源
+    adapter: static
+    enabled: false
+    channels:
+      - name: 示例新闻
+        group: 示例分组
+        logo: https://example.com/logo.png
+        url: https://example.com/live/sample.m3u8
+
+  # 方式 2：官方 API，返回 JSON 数组或指定路径下的数组
+  - id: demo_api
+    name: 示例官方 API
+    adapter: official_api
+    enabled: false
+    url: https://example.com/api/live.json
+    json_path: data.channels
+    name_field: name
+    url_field: url
+    group_field: group
+
+  # 方式 3：RSS，自动提取条目中的 m3u8 链接
+  - id: demo_rss
+    name: 示例 RSS
+    adapter: rss
+    enabled: false
+    url: https://example.com/feed.xml
+
+  # 方式 4：授权网页，自动提取页面中的 m3u8 链接
+  - id: demo_html
+    name: 示例授权网页
+    adapter: html
+    enabled: false
+    url: https://example.com/live-page
