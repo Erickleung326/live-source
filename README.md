@@ -104,6 +104,7 @@ tv-live/
 │   ├── render.py
 │   └── main.py
 ├── tests/
+测试自动部署
 └── .github/workflows/
     ├── daily.yml
     └── validate-pr.yml
