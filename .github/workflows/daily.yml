@@ -14,7 +14,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     env:
-      PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      # 写死真实 Pages 地址，避免 event.repository.name 在定时触发时取不到值
+      PAGES_BASE_URL: https://erickleung326.github.io/live-source
     steps:
       - name: Checkout
         uses: actions/checkout@v4
