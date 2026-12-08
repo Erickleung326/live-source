@@ -11,7 +11,7 @@ except ImportError:
 def pages_base_url() -> str:
     return os.getenv(
         "PAGES_BASE_URL",
-        "https://example.github.io/tv-live",
+        "https://erickleung326.github.io/live-source",
     ).rstrip("/")
 
 
