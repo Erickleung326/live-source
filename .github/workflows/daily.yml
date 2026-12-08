@@ -1,0 +1,55 @@
+name: Daily live source update
+
+on:
+  schedule:
+    # 北京时间 08:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run daily update
+        run: python scripts/main.py --mode daily
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/channels.json data/quarantine.json data/report.md live.m3u config.json config-embedded.json
+          git diff --cached --quiet || git commit -m "chore: daily live source update"
+          git push
+
+      - name: Create PR for verified new links
+        if: ${{ hashFiles('data/proposed.json') != '' }}
+        run: |
+          BRANCH="bot/new-links-$(date +%Y%m%d-%H%M)"
+          git checkout -b "$BRANCH"
+          git add -f data/proposed.json data/proposed.md
+          git commit -m "bot: propose verified live links"
+          git push origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "新增已验证直播链接" \
+            --body-file data/proposed.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
